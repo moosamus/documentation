@@ -15,10 +15,10 @@ Operations Monitoring is in Preview.
 
 {{< img src="/real_user_monitoring/operations_monitoring/operations-monitoring-overview-1.png" alt="Operations tab under RUM > Performance Monitoring" style="width:100%;" >}}
 
-In Datadog RUM, a feature represents a major user-facing area of your application like checkout, login, or search. Each feature includes operations, which are the critical technical steps that make the experience work. 
+In Datadog RUM, a feature represents a major user-facing area of your application like checkout, login, or search. Each feature includes operations, which are the critical technical steps that make the experience work.
 
 - Business teams use **features** to track and improve user conversion.
-- Engineering teams use **operations** to monitor and minimize technical failures that impact key user moments. 
+- Engineering teams use **operations** to monitor and minimize technical failures that impact key user moments.
 
 For example, the checkout experience of an e-commerce platform is a feature. Within it, operations might include entering payment details, saving a payment method, and completing a purchase. After the SDK has been instrumented, Datadog RUM measures each operation's performance, including execution volume, completion rate, and failure rate. Measuring operations' health enables you to identify exactly when and why users may not convert in your feature.
 
@@ -39,6 +39,7 @@ The following table shows additional example features and their associated featu
   - [Android (3.1.0)][2]
   - [iOS (3.1.0)][3]
   - [Kotlin Multiplatform (1.4.0)][4]
+  - [React Native (3.0.0)][TODO]
 
 ## Setup
 
@@ -58,7 +59,7 @@ enableExperimentalFeatures: ["feature_operation_vital"], // you need to have thi
 })
 
 startFeatureOperation: (
-name: string, 
+name: string,
 options?: {
  operationKey?: string,
  context?: Context,
@@ -89,6 +90,17 @@ RUMMonitor.shared().startFeatureOperation(
 )
 ```
 {{% /tab %}}
+
+{{% tab "React Native" %}}
+```javascript
+DdRum.startFeatureOperation(
+	name: string,
+	operationKey?: string,
+	attributes?: Record<string, any>
+)
+
+```
+{{% /tab %}}
 {{< /tabs >}}
 
 ### Stop an operation with success
@@ -105,7 +117,7 @@ enableExperimentalFeatures: ["feature_operation_vital"], // this flag needs to b
 })
 
 succeedFeatureOperation: (
-name: string, 
+name: string,
 options?: {
  operationKey?: string,
  context?: Context,
@@ -138,6 +150,18 @@ RUMMonitor.shared().succeedFeatureOperation(
 ```
 
 {{% /tab %}}
+
+{{% tab "React Native" %}}
+
+```javascript
+DdRum.succeedFeatureOperation(
+	name: string,
+	operationKey?: string,
+	attributes?: Record<string, any>
+)
+```
+
+{{% /tab %}}
 {{< /tabs >}}
 
 ### Stop an operation with failure
@@ -154,7 +178,7 @@ enableExperimentalFeatures: ["feature_operation_vital"], // this flag needs to b
 })
 
 GlobalRumMonitor.get().failFeatureOperation: (
-name: string, 
+name: string,
 failureReason: FailureReason, //'error' | 'abandoned' | 'timeout'| 'other'
 options?: {
  operationKey?: string,
@@ -184,11 +208,25 @@ GlobalRumMonitor.get().failFeatureOperation(
 RUMMonitor.shared().failFeatureOperation(
 	name: String,
 	operationKey: String?,
-  reason: RUMFeatureOperationFailureReason,  // .error, .abandoned, .timeout, .other
+	reason: RUMFeatureOperationFailureReason,  // .error, .abandoned, .timeout, .other
 	attributes: [AttributeKey: AttributeValue]
 )
 ```
 {{% /tab %}}
+
+{{% tab "React Native" %}}
+
+```javascript
+DdRum.failFeatureOperation(
+	name: string,
+	operationKey?: string,
+	reason: FeatureOperationFailure, // 'ERROR' | 'ABANDONED' | 'OTHER'
+	attributes: Record<string, any>
+)
+
+```
+{{% /tab %}}
+
 {{< /tabs >}}
 
 ### Parallelization
