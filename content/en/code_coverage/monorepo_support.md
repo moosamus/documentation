@@ -16,7 +16,7 @@ Code Coverage is in Preview. This product replaces Test Optimization's <a href="
 
 ## Overview
 
-For large monorepos containing multiple projects or components, or where multiple teams collaborate, viewing code coverage data for the entire repository may not provide actionable insights. Code Coverage supports splitting coverage data by services and codeowners, allowing you to:
+For large monorepos containing multiple projects or components, or where multiple teams collaborate, viewing code coverage data for the entire repository may not provide actionable insights. Code Coverage supports splitting coverage data by services and code owners, allowing you to:
 
 - View total coverage, patch coverage, and detailed coverage data for individual services, components, or codeowner teams within a monorepo
 - Set up PR gates that apply to specific services or codeowners
