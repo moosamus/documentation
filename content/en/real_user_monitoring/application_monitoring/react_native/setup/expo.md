@@ -110,44 +110,51 @@ import {
     TraceConfiguration
 } from 'expo-datadog';
 
-// 1. Configure Datadog SDK
-const config = new DatadogProviderConfiguration('<CLIENT_TOKEN>', '<ENVIRONMENT_NAME>');
+import { DatadogProviderConfiguration } from '@datadog/mobile-react-native';
 
-// Optional: Select your Datadog website ("US1", "US3", "US5", "EU1", or "US1_FED"). Default is "US1".
-config.site = 'EU1';
-// Optional: Enable or disable native crash reports
-config.nativeCrashReportEnabled = true;
-// Optional: Set the reported service name (by default, it uses the package name or bundleIdentifier of your Android or iOS app respectively)
-config.service = "com.example.reactnative"
-// Optional: Let the SDK print internal logs above or equal to the provided level. Default is undefined (meaning no logs)
-config.verbosity = SdkVerbosity.WARN;
-
-// 2. Optional: Configure RUM
-const rumConfig = new RumConfiguration(
-    '<APPLICATION_ID>,
-    true, // Track user interactions (such as a tap on buttons).
-    true, // Track XHR resources
-    true // Track errors
+const config = new DatadogProviderConfiguration(
+    '<CLIENT_TOKEN>', 
+    '<ENVIRONMENT_NAME>',
+    // Optional: Configure the Datadog Site to target. Default is 'US1'.
+    site: 'US1',
+    // Optional: Set the reported service name (by default, it uses the package name or bundleIdentifier of your Android or iOS app respectively)
+    service: 'com.example.reactnative',
+    // Optional: Let the SDK print internal logs above or equal to the provided level. Default is undefined (meaning no logs)
+    verbosity: SdkVerbosity.WARN,
+    // Enable RUM
+    rumConfiguration: {
+        // Required: RUM Application ID
+        applicationId: '<APPLICATION_ID>',
+        // Track user interactions (set to false if using Error Tracking only)
+        trackInteractions: true,
+        // Track XHR resources (set to false if using Error Tracking only)
+        trackResources: true,
+        // Track errors
+        trackErrors: true,
+        // Optional: Sample sessions, for example: 80% of sessions are sent to Datadog. Default is 100%.
+        sessionSampleRate: 80,
+        // Optional: Enable or disable native crash reports.
+        nativeCrashReportEnabled: true,
+        // Optional: Sample tracing integrations for network calls between your app and your backend 
+        // (in this example, 80% of calls to your instrumented backend are linked from the RUM view to
+        // the APM view. Default is 20%).
+        // You need to specify the hosts of your backends to enable tracing with these backends
+        resourceTraceSampleRate: 80,
+        firstPartyHosts: [
+            { 
+                match: 'example.com', 
+                propagatorTypes: [
+                    PropagatorType.DATADOG,
+                    PropagatorType.TRACECONTEXT
+                ]
+            }
+        ]
+    },
+    // Enable Logs with default configuration
+    logsConfiguration: {},
+    // Enable Trace with default configuration
+    traceConfiguration: {}
 );
-
-// Optional: Sample RUM sessions (in this example, 80% of session are sent to Datadog. Default is 100%).
-rumConfig.sessionSampleRate = 80;
-
-// Optional: Sample tracing integrations for network calls between your app and your backend (in this example, 80% of calls to your instrumented backend are linked from the RUM view to the APM view. Default is 20%)
-// You need to specify the hosts of your backends to enable tracing with these backends
-rumConfig.resourceTraceSampleRate = 80;
-rumConfig.firstPartyHosts = ['example.com']; // matches 'example.com' and subdomains like 'api.example.com'
-
-// 3. Optional: Configure Logs
-const logsConfig = new LogsConfiguration()
-
-// 4. Optional: Configure Trace
-const traceConfig = new TraceConfiguration()
-
-// 3. Set the feature configurations
-config.rumConfiguration = rumConfig;
-config.logsConfiguration = logsConfig;
-config.traceConfiguration = traceConfig;
 
 // Wrap the content of your App component in a DatadogProvider component, passing it your configuration:
 export default function App() {

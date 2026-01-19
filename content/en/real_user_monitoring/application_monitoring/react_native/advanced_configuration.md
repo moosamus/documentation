@@ -70,17 +70,18 @@ The application's environment, for example: prod, pre-prod, and staging. Follows
 `rumConfiguration`
 : Optional<br/>
 **Type**: `RumConfiguration`<br/>
-The Datadog RUM configuration. See [RUM Configuration][20].
+The Datadog RUM configuration. RUM is **disabled by default**. See [RUM Configuration][20].
 
 `logsConfiguration`
 : Optional<br/>
+**Default**: `undefined`<br/>
 **Type**: `LogsConfiguration`<br/>
-The Datadog Logs configuration. See [Logs Configuration][21].
+The Datadog Logs configuration. Logs is **disabled by default**: use an empty configuration `{}` to enable. See [Logs Configuration][21].
 
 `traceConfiguration`
 : Optional<br/>
 **Type**: `TraceConfiguration`<br>
-The Datadog Trace configuration. See [Trace Configuration][22].
+The Datadog Trace configuration. Trace is **disabled by default**: use an empty configuration `{}` to enable. See [Trace Configuration][22].
 
 `site`
 : Optional<br/>
@@ -109,18 +110,6 @@ The application's version. For example: 1.2.3, 6c44da20, and 2020.02.13. Follows
 **Type**: String<br/>
 Add a suffix to the reported version of the app. Accepted characters are alphanumerics and `_`, `-`, `:`, `.`, `/`. Other special characters are converted to underscores. A dash (`-`) is automatically added between the version and the suffix. Follows the [tag syntax requirements][5].
 
-`nativeCrashReportEnabled`
-: Optional<br/>
-**Type**: Boolean<br/>
-**Default**: `false` <br/>
-Enables crash reporting for native platforms (iOS, Android).
-
-`nativeLongTaskThresholdMs`
-: Optional<br/>
-**Type**: Number | false<br/>
-**Default**: `200`<br/>
-The threshold for native long tasks reporting in milliseconds. Setting it to `0` or `false` disables native long task reporting. Values below `100` are raised to `100`. Values above `5000` are lowered to `5000`.
-
 `proxyConfig`
 : Optional<br/>
 **Type**: ProxyConfiguration<br/>
@@ -141,7 +130,7 @@ Defines the Datadog SDK policy when batching data together before uploading it t
 ### RUM Configuration
 
 `applicationId`
-: Required<br/>
+: **Required**<br/>
 **Type**: String<br/>
 The RUM application ID.
 
@@ -180,6 +169,18 @@ The percentage of sessions to track: `100` for all, `0` for none. Only tracked s
 **Type**: Number<br/>
 **Default**: `100`<br/>
 The percentage of requests to trace: `100` for all, `0` for none. For more information, see [Connect RUM and Traces][8].
+
+`nativeCrashReportEnabled`
+: Optional<br/>
+**Type**: Boolean<br/>
+**Default**: `false` <br/>
+Enables crash reporting for native platforms (iOS, Android).
+
+`nativeLongTaskThresholdMs`
+: Optional<br/>
+**Type**: Number | false<br/>
+**Default**: `200`<br/>
+The threshold for native long tasks reporting in milliseconds. Setting it to `0` or `false` disables native long task reporting. Values below `100` are raised to `100`. Values above `5000` are lowered to `5000`.
 
 `nativeViewTracking`
 : Optional<br/>
@@ -554,23 +555,29 @@ import {
     TraceConfiguration
 } from '@datadog/mobile-react-native';
 
-// 1. Configure Datadog SDK
-const config = new DatadogProviderConfiguration('<CLIENT_TOKEN>', '<ENVIRONMENT_NAME>');
-config.rumConfiguration = new RumConfiguration(
-    '<APPLICATION_ID>,
-    true, // Track user interactions (such as a tap on buttons).
-    true, // Track XHR resources
-    true // Track errors
-);
+const config = new DatadogProviderConfiguration(
+    '<CLIENT_TOKEN>',
+    '<ENVIRONMENT_NAME>',
+    {
+        rumConfiguration: {
+            applicationId: '<APPLICATION_ID>',
+            trackInteractions: true, // Track user interactions (such as a tap on buttons).
+            trackResources: true, // Track XHR resources
+            trackErrors: true, // Track errors
+            // RUM Event Mappers
+            errorEventMapper: (event) => event,
+            resourceEventMapper: (event) => event,
+            actionEventMapper: (event) => event
+        },
 
-// RUM Event Mappers
-config.rumConfiguration.errorEventMapper = (event) => event;
-config.rumConfiguration.resourceEventMapper = (event) => event;
-config.rumConfiguration.actionEventMapper = (event) => event;
+        // Log Event Mappers
+        logsConfiguration: {
+            logEventMapper: (event) => event
+        },
 
-// Log Event Mappers
-config.logConfiguration = new LogConfiguration();
-config.logConfiguration.logEventMapper = (event) => event;
+        traceConfiguration: {}
+    }
+)
 ```
 
 Each mapper is a function with a signature of `(T) -> T?`, where `T` is a concrete RUM event type. This allows changing portions of the event before it is sent, or dropping the event entirely.
@@ -646,9 +653,14 @@ import {
     RumConfiguration
 } from '@datadog/mobile-react-native';
 
-const datadogConfiguration = new DatadogProviderConfiguration('<CLIENT_TOKEN>', '<ENVIRONMENT_NAME>');
-datadogConfiguration.rumConfiguration = new RumConfiguration('<APPLICATION_ID>');
-datadogConfiguration.initializationMode = InitializationMode.ASYNC;
+const datadogConfiguration = new DatadogProviderConfiguration(
+    '<CLIENT_TOKEN>', 
+    '<ENVIRONMENT_NAME>',
+    initializationMode: InitializationMode.ASYNC,
+    rumConfiguration: {
+        applicationId: '<APPLICATION_ID>'
+    }
+);
 
 export default function App() {
     return (
@@ -674,15 +686,27 @@ There may be situations where you want to wait before initializing the SDK. For 
 In that case, you can auto-instrument your app from the start (automatically collect user interactions, XHR resources, and errors) and record up to 100 RUM and span events before initializing the SDK.
 
 ```js
-import { DatadogProvider, DatadogProviderConfiguration } from '@datadog/mobile-react-native';
+import {
+    DatadogProvider,
+    DatadogProviderConfiguration,
+    PropagatorType
+} from '@datadog/mobile-react-native';
 
 const datadogAutoInstrumentation = {
-    firstPartyHosts: ['example.com'],
     rumConfiguration: {
         resourceTraceSampleRate: 100,
         trackErrors: true,
         trackInteractions: true,
         trackResources: true,
+        firstPartyHosts: [
+            {
+                match: 'example.com',
+                propagatorTypes: [
+                    PropagatorType.DATADOG,
+                    PropagatorType.TRACECONTEXT
+                ]
+            }
+        ],
     }
 };
 
@@ -705,7 +729,7 @@ export default function App() {
 Where your configuration has the following keys:
 
 ```js
-import { ProxyConfig, SdkVerbosity, TrackingConsent } from '@datadog/mobile-react-native';
+import { ProxyConfiguration, SdkVerbosity, TrackingConsent } from '@datadog/mobile-react-native';
 
 const configuration = {
     clientToken: '<CLIENT_TOKEN>',
@@ -714,14 +738,14 @@ const configuration = {
     version: '1.0.0', // Optional: see overriding the reported version in the documentation. Default = VersionName / Version of your Android / iOS app respectively
     versionSuffix: 'codepush.v3', // Optional: see overriding the reported version in the documentation. Default = undefined
     trackingConsent: TrackingConsent.GRANTED, // Optional: disable collection if user has not granted consent for tracking. Default = TrackingConsent.GRANTED
-    nativeCrashReportEnabled: true, // Optional: enable native crash reports. Default = false
     verbosity: SdkVerbosity.WARN, // Optional: let the SDK print internal logs (above or equal to the provided level). Default = undefined (no logs)
-    proxyConfig: new ProxyConfig() // Optional: send requests through a proxy. Default = undefined,
+    proxyConfiguration: new ProxyConfiguration() // Optional: send requests through a proxy. Default = undefined,
     site: 'US1', // Optional: specify Datadog site. Default = 'US1'
     rumConfiguration: {
         applicationId: '<RUM_APPLICATION_ID>',
         sessionSampleRate: 80, // Optional: sample RUM sessions (here, 80% of session will be sent to Datadog). Default = 100%
         nativeViewTracking: true, // Optional: enables tracking of native views. Default = false
+        nativeCrashReportEnabled: true, // Optional: enable native crash reports. Default = false
     }
 };
 ```
