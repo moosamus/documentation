@@ -1097,6 +1097,36 @@
     "request_description": "Incident payload.",
     "request_schema_description": "Create request for an incident."
   },
+  "DeleteGlobalIncidentHandle": {
+    "description": "Delete a global incident handle.",
+    "summary": "Delete global incident handle"
+  },
+  "ListGlobalIncidentHandles": {
+    "description": "Retrieve a list of global incident handles.",
+    "summary": "List global incident handles"
+  },
+  "CreateGlobalIncidentHandle": {
+    "description": "Create a new global incident handle.",
+    "summary": "Create global incident handle",
+    "request_description": "",
+    "request_schema_description": ""
+  },
+  "UpdateGlobalIncidentHandle": {
+    "description": "Update an existing global incident handle.",
+    "summary": "Update global incident handle",
+    "request_description": "",
+    "request_schema_description": ""
+  },
+  "GetGlobalIncidentSettings": {
+    "description": "Retrieve global incident settings for the organization.",
+    "summary": "Get global incident settings"
+  },
+  "UpdateGlobalIncidentSettings": {
+    "description": "Update global incident settings for the organization.",
+    "summary": "Update global incident settings",
+    "request_description": "",
+    "request_schema_description": ""
+  },
   "ListIncidentNotificationRules": {
     "description": "Lists all notification rules for the organization. Optionally filter by incident type.",
     "summary": "List incident notification rules"
@@ -3264,28 +3294,6 @@
     "summary": "Save new value for on-demand concurrency cap",
     "request_description": ".",
     "request_schema_description": "On-demand concurrency cap attributes."
-  },
-  "CreateSyntheticsSuite": {
-    "summary": "Synthetics: Create a test suite",
-    "request_description": "",
-    "request_schema_description": ""
-  },
-  "DeleteSyntheticsSuites": {
-    "summary": "Synthetics: Bulk delete suites",
-    "request_description": "",
-    "request_schema_description": ""
-  },
-  "SearchSuites": {
-    "description": "Search for Synthetics suites.",
-    "summary": "Search Synthetics suites"
-  },
-  "GetSyntheticsSuite": {
-    "summary": "Synthetics: Get a suite"
-  },
-  "EditSyntheticsSuite": {
-    "summary": "Synthetics: Edit a test suite",
-    "request_description": "New suite details to be saved.",
-    "request_schema_description": ""
   },
   "PatchGlobalVariable": {
     "description": "Patch a global variable using JSON Patch (RFC 6902).\nThis endpoint allows partial updates to a global variable by specifying only the fields to modify.\n\nCommon operations include:\n- Replace field values: `{\"op\": \"replace\", \"path\": \"/name\", \"value\": \"new_name\"}`\n- Update nested values: `{\"op\": \"replace\", \"path\": \"/value/value\", \"value\": \"new_value\"}`\n- Add/update tags: `{\"op\": \"add\", \"path\": \"/tags/-\", \"value\": \"new_tag\"}`\n- Remove fields: `{\"op\": \"remove\", \"path\": \"/description\"}`",

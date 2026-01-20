@@ -3829,67 +3829,7 @@ menu:
         operationids:
           - PatchGlobalVariable
         unstable: []
-        order: 45
-    - name: 'Synthetics: Edit a test suite'
-      url: '#synthetics-edit-a-test-suite'
-      identifier: synthetics-synthetics-edit-a-test-suite
-      parent: synthetics
-      generated: true
-      params:
-        versions:
-          - v2
-        operationids:
-          - EditSyntheticsSuite
-        unstable: []
-        order: 35
-    - name: 'Synthetics: Get a suite'
-      url: '#synthetics-get-a-suite'
-      identifier: synthetics-synthetics-get-a-suite
-      parent: synthetics
-      generated: true
-      params:
-        versions:
-          - v2
-        operationids:
-          - GetSyntheticsSuite
-        unstable: []
-        order: 25
-    - name: Search Synthetics suites
-      url: '#search-synthetics-suites'
-      identifier: synthetics-search-synthetics-suites
-      parent: synthetics
-      generated: true
-      params:
-        versions:
-          - v2
-        operationids:
-          - SearchSuites
-        unstable: []
         order: 20
-    - name: 'Synthetics: Bulk delete suites'
-      url: '#synthetics-bulk-delete-suites'
-      identifier: synthetics-synthetics-bulk-delete-suites
-      parent: synthetics
-      generated: true
-      params:
-        versions:
-          - v2
-        operationids:
-          - DeleteSyntheticsSuites
-        unstable: []
-        order: 40
-    - name: 'Synthetics: Create a test suite'
-      url: '#synthetics-create-a-test-suite'
-      identifier: synthetics-synthetics-create-a-test-suite
-      parent: synthetics
-      generated: true
-      params:
-        versions:
-          - v2
-        operationids:
-          - CreateSyntheticsSuite
-        unstable: []
-        order: 30
     - name: Save new value for on-demand concurrency cap
       url: '#save-new-value-for-on-demand-concurrency-cap'
       identifier: synthetics-save-new-value-for-on-demand-concurrency-cap
@@ -8872,6 +8812,84 @@ menu:
         unstable:
           - v2
         order: 29
+    - name: Update global incident settings
+      url: '#update-global-incident-settings'
+      identifier: incidents-update-global-incident-settings
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - UpdateGlobalIncidentSettings
+        unstable:
+          - v2
+        order: 5
+    - name: Get global incident settings
+      url: '#get-global-incident-settings'
+      identifier: incidents-get-global-incident-settings
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - GetGlobalIncidentSettings
+        unstable:
+          - v2
+        order: 6
+    - name: Update global incident handle
+      url: '#update-global-incident-handle'
+      identifier: incidents-update-global-incident-handle
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - UpdateGlobalIncidentHandle
+        unstable:
+          - v2
+        order: 2
+    - name: Create global incident handle
+      url: '#create-global-incident-handle'
+      identifier: incidents-create-global-incident-handle
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - CreateGlobalIncidentHandle
+        unstable:
+          - v2
+        order: 3
+    - name: List global incident handles
+      url: '#list-global-incident-handles'
+      identifier: incidents-list-global-incident-handles
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - ListGlobalIncidentHandles
+        unstable:
+          - v2
+        order: 4
+    - name: Delete global incident handle
+      url: '#delete-global-incident-handle'
+      identifier: incidents-delete-global-incident-handle
+      parent: incidents
+      generated: true
+      params:
+        versions:
+          - v2
+        operationids:
+          - DeleteGlobalIncidentHandle
+        unstable:
+          - v2
+        order: 1
     - name: Create an incident
       url: '#create-an-incident'
       identifier: incidents-create-an-incident
