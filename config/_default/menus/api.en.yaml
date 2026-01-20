@@ -3829,7 +3829,7 @@ menu:
         operationids:
           - PatchGlobalVariable
         unstable: []
-        order: 45
+        order: 20
     - name: 'Synthetics: Edit a test suite'
       url: '#synthetics-edit-a-test-suite'
       identifier: synthetics-synthetics-edit-a-test-suite
