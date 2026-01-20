@@ -1087,6 +1087,16 @@
     "description": "Get the details of an event by `event_id`.",
     "summary": "Get an event"
   },
+  "GetHamrOrgConnection": {
+    "description": "Retrieve the High Availability Managed Recovery (HAMR) organization connection details for the authenticated organization.\nThis endpoint returns information about the HAMR connection configuration, including the target organization,\ndatacenter, status, and whether this is the primary or secondary organization in the HAMR relationship.",
+    "summary": "Get HAMR org connection"
+  },
+  "CreateHamrOrgConnection": {
+    "description": "Create or update the High Availability Managed Recovery (HAMR) organization connection.\nThis endpoint allows you to configure the HAMR connection between the authenticated organization\nand a target organization, including setting the connection status (ONBOARDING, PASSIVE, FAILOVER, ACTIVE, RECOVERY)\nand specifying whether this organization is the primary or secondary in the HAMR relationship.",
+    "summary": "Create or update HAMR org connection",
+    "request_description": "",
+    "request_schema_description": ""
+  },
   "ListIncidents": {
     "description": "Get all incidents for the user's organization.",
     "summary": "Get a list of incidents"
@@ -3264,28 +3274,6 @@
     "summary": "Save new value for on-demand concurrency cap",
     "request_description": ".",
     "request_schema_description": "On-demand concurrency cap attributes."
-  },
-  "CreateSyntheticsSuite": {
-    "summary": "Synthetics: Create a test suite",
-    "request_description": "",
-    "request_schema_description": ""
-  },
-  "DeleteSyntheticsSuites": {
-    "summary": "Synthetics: Bulk delete suites",
-    "request_description": "",
-    "request_schema_description": ""
-  },
-  "SearchSuites": {
-    "description": "Search for Synthetics suites.",
-    "summary": "Search Synthetics suites"
-  },
-  "GetSyntheticsSuite": {
-    "summary": "Synthetics: Get a suite"
-  },
-  "EditSyntheticsSuite": {
-    "summary": "Synthetics: Edit a test suite",
-    "request_description": "New suite details to be saved.",
-    "request_schema_description": ""
   },
   "PatchGlobalVariable": {
     "description": "Patch a global variable using JSON Patch (RFC 6902).\nThis endpoint allows partial updates to a global variable by specifying only the fields to modify.\n\nCommon operations include:\n- Replace field values: `{\"op\": \"replace\", \"path\": \"/name\", \"value\": \"new_name\"}`\n- Update nested values: `{\"op\": \"replace\", \"path\": \"/value/value\", \"value\": \"new_value\"}`\n- Add/update tags: `{\"op\": \"add\", \"path\": \"/tags/-\", \"value\": \"new_tag\"}`\n- Remove fields: `{\"op\": \"remove\", \"path\": \"/description\"}`",

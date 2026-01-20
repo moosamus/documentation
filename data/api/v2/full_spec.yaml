@@ -17217,70 +17217,6 @@ components:
       required:
       - data
       type: object
-    DeletedSuiteResponseData:
-      properties:
-        attributes:
-          $ref: '#/components/schemas/DeletedSuiteResponseDataAttributes'
-        id:
-          type: string
-        type:
-          $ref: '#/components/schemas/SyntheticsSuiteTypes'
-      type: object
-    DeletedSuiteResponseDataAttributes:
-      properties:
-        deleted_at:
-          description: Deletion timestamp of the Synthetic suite ID.
-          type: string
-        public_id:
-          description: The Synthetic suite ID deleted.
-          type: string
-      type: object
-    DeletedSuitesRequestDelete:
-      properties:
-        attributes:
-          $ref: '#/components/schemas/DeletedSuitesRequestDeleteAttributes'
-        id:
-          type: string
-        type:
-          $ref: '#/components/schemas/DeletedSuitesRequestType'
-      required:
-      - attributes
-      type: object
-    DeletedSuitesRequestDeleteAttributes:
-      properties:
-        force_delete_dependencies:
-          type: boolean
-        public_ids:
-          example:
-          - ''
-          items:
-            type: string
-          type: array
-      required:
-      - public_ids
-      type: object
-    DeletedSuitesRequestDeleteRequest:
-      properties:
-        data:
-          $ref: '#/components/schemas/DeletedSuitesRequestDelete'
-      required:
-      - data
-      type: object
-    DeletedSuitesRequestType:
-      default: delete_suites_request
-      enum:
-      - delete_suites_request
-      example: delete_suites_request
-      type: string
-      x-enum-varnames:
-      - DELETE_SUITES_REQUEST
-    DeletedSuitesResponse:
-      properties:
-        data:
-          items:
-            $ref: '#/components/schemas/DeletedSuiteResponseData'
-          type: array
-      type: object
     DependencyLocation:
       description: Static library vulnerability location.
       properties:
@@ -25936,6 +25872,171 @@ components:
       - type
       - value
       type: object
+    HamrOrgConnectionAttributesRequest:
+      properties:
+        hamr_status:
+          $ref: '#/components/schemas/HamrOrgConnectionStatus'
+        is_primary:
+          description: 'Indicates whether this organization is the primary organization
+            in the HAMR relationship.
+
+            If true, this is the primary organization. If false, this is the secondary/backup
+            organization.'
+          example: true
+          type: boolean
+        modified_by:
+          description: Username or identifier of the user who last modified this HAMR
+            connection.
+          example: admin@example.com
+          type: string
+        target_org_datacenter:
+          description: Datacenter location of the target organization (e.g., us1,
+            eu1, us5).
+          example: us1
+          type: string
+        target_org_name:
+          description: Name of the target organization in the HAMR relationship.
+          example: Production Backup Org
+          type: string
+        target_org_uuid:
+          description: UUID of the target organization in the HAMR relationship.
+          example: 660f9511-f3ac-52e5-b827-557766551111
+          type: string
+      required:
+      - target_org_uuid
+      - target_org_name
+      - target_org_datacenter
+      - hamr_status
+      - is_primary
+      - modified_by
+      type: object
+    HamrOrgConnectionAttributesResponse:
+      properties:
+        hamr_status:
+          $ref: '#/components/schemas/HamrOrgConnectionStatus'
+        is_primary:
+          description: 'Indicates whether this organization is the primary organization
+            in the HAMR relationship.
+
+            If true, this is the primary organization. If false, this is the secondary/backup
+            organization.'
+          example: true
+          type: boolean
+        modified_at:
+          description: Timestamp of when this HAMR connection was last modified (RFC3339
+            format).
+          example: '2026-01-13T17:26:48.830968Z'
+          type: string
+        modified_by:
+          description: Username or identifier of the user who last modified this HAMR
+            connection.
+          example: admin@example.com
+          type: string
+        target_org_datacenter:
+          description: Datacenter location of the target organization (e.g., us1,
+            eu1, us5).
+          example: us1
+          type: string
+        target_org_name:
+          description: Name of the target organization in the HAMR relationship.
+          example: Production Backup Org
+          type: string
+        target_org_uuid:
+          description: UUID of the target organization in the HAMR relationship.
+          example: 660f9511-f3ac-52e5-b827-557766551111
+          type: string
+      required:
+      - target_org_uuid
+      - target_org_name
+      - target_org_datacenter
+      - hamr_status
+      - is_primary
+      - modified_at
+      - modified_by
+      type: object
+    HamrOrgConnectionDataRequest:
+      properties:
+        attributes:
+          $ref: '#/components/schemas/HamrOrgConnectionAttributesRequest'
+        id:
+          description: The organization UUID for this HAMR connection. Must match
+            the authenticated organization's UUID.
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        type:
+          $ref: '#/components/schemas/HamrOrgConnectionType'
+      required:
+      - id
+      - type
+      - attributes
+      type: object
+    HamrOrgConnectionDataResponse:
+      properties:
+        attributes:
+          $ref: '#/components/schemas/HamrOrgConnectionAttributesResponse'
+        id:
+          description: The organization UUID for this HAMR connection.
+          example: 550e8400-e29b-41d4-a716-446655440000
+          type: string
+        type:
+          $ref: '#/components/schemas/HamrOrgConnectionType'
+      required:
+      - id
+      - type
+      - attributes
+      type: object
+    HamrOrgConnectionRequest:
+      properties:
+        data:
+          $ref: '#/components/schemas/HamrOrgConnectionDataRequest'
+      required:
+      - data
+      type: object
+    HamrOrgConnectionResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/HamrOrgConnectionDataResponse'
+      required:
+      - data
+      type: object
+    HamrOrgConnectionStatus:
+      description: 'Status of the HAMR connection:
+
+        - 0: UNSPECIFIED - Connection status not specified
+
+        - 1: ONBOARDING - Initial setup of HAMR connection
+
+        - 2: PASSIVE - Secondary organization in passive standby mode
+
+        - 3: FAILOVER - Failover operation in progress
+
+        - 4: ACTIVE - Primary organization actively serving traffic
+
+        - 5: RECOVERY - Recovery operation in progress'
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      example: 4
+      type: integer
+      x-enum-varnames:
+      - UNSPECIFIED
+      - ONBOARDING
+      - PASSIVE
+      - FAILOVER
+      - ACTIVE
+      - RECOVERY
+    HamrOrgConnectionType:
+      description: Type of the HAMR organization connection resource.
+      enum:
+      - hamr_org_connections
+      example: hamr_org_connections
+      type: string
+      x-enum-varnames:
+      - HAMR_ORG_CONNECTIONS
     HourlyUsage:
       description: Hourly usage for a product family for an org.
       properties:
@@ -49804,6 +49905,18 @@ components:
         meta:
           $ref: '#/components/schemas/ResponseMetaAttributes'
       type: object
+    SecurityMonitoringPaginatedSuppressionsResponse:
+      description: Response object containing the available suppression rules with
+        pagination metadata.
+      properties:
+        data:
+          description: A list of suppressions objects.
+          items:
+            $ref: '#/components/schemas/SecurityMonitoringSuppression'
+          type: array
+        meta:
+          $ref: '#/components/schemas/SecurityMonitoringSuppressionsMeta'
+      type: object
     SecurityMonitoringReferenceTable:
       description: Reference tables used in the queries.
       properties:
@@ -51953,6 +52066,31 @@ components:
         data:
           $ref: '#/components/schemas/SecurityMonitoringSuppression'
       type: object
+    SecurityMonitoringSuppressionSort:
+      description: The sort parameters used for querying suppression rules.
+      enum:
+      - name
+      - start_date
+      - expiration_date
+      - update_date
+      - enabled
+      - -name
+      - -start_date
+      - -expiration_date
+      - -update_date
+      - -enabled
+      type: string
+      x-enum-varnames:
+      - NAME
+      - START_DATE
+      - EXPIRATION_DATE
+      - UPDATE_DATE
+      - ENABLED
+      - NAME_DESCENDING
+      - START_DATE_DESCENDING
+      - EXPIRATION_DATE_DESCENDING
+      - UPDATE_DATE_DESCENDING
+      - ENABLED_DESCENDING
     SecurityMonitoringSuppressionType:
       default: suppressions
       description: The type of the resource. The value should always be `suppressions`.
@@ -52047,6 +52185,31 @@ components:
           $ref: '#/components/schemas/SecurityMonitoringSuppressionUpdateData'
       required:
       - data
+      type: object
+    SecurityMonitoringSuppressionsMeta:
+      description: Metadata for the suppression list response.
+      properties:
+        page:
+          $ref: '#/components/schemas/SecurityMonitoringSuppressionsPageMeta'
+      type: object
+    SecurityMonitoringSuppressionsPageMeta:
+      description: Pagination metadata.
+      properties:
+        pageNumber:
+          description: Current page number.
+          example: 0
+          format: int64
+          type: integer
+        pageSize:
+          description: Current page size.
+          example: 2
+          format: int64
+          type: integer
+        totalCount:
+          description: Total count of suppressions.
+          example: 2
+          format: int64
+          type: integer
       type: object
     SecurityMonitoringSuppressionsResponse:
       description: Response object containing the available suppression rules.
@@ -55731,31 +55894,6 @@ components:
           format: double
           type: number
       type: object
-    SuiteCreateEdit:
-      properties:
-        attributes:
-          $ref: '#/components/schemas/SyntheticsSuite'
-        type:
-          $ref: '#/components/schemas/SyntheticsSuiteTypes'
-      required:
-      - attributes
-      - type
-      type: object
-    SuiteCreateEditRequest:
-      properties:
-        data:
-          $ref: '#/components/schemas/SuiteCreateEdit'
-      required:
-      - data
-      type: object
-    SuiteSearchResponseType:
-      default: suites_search
-      enum:
-      - suites_search
-      example: suites_search
-      type: string
-      x-enum-varnames:
-      - SUITES_SEARCH
     SuppressionVersionHistory:
       description: Response object containing the version history of a suppression.
       properties:
@@ -55939,149 +56077,6 @@ components:
         example: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
         type: string
       type: array
-    SyntheticsSuite:
-      description: Object containing details about a Synthetic suite.
-      properties:
-        message:
-          description: Notification message associated with the suite.
-          example: Notification message
-          type: string
-        monitor_id:
-          description: The associated monitor ID.
-          example: 12345678
-          format: int64
-          readOnly: true
-          type: integer
-        name:
-          description: Name of the suite.
-          example: Example suite name
-          type: string
-        options:
-          $ref: '#/components/schemas/SyntheticsSuiteOptions'
-        public_id:
-          description: The public ID for the test.
-          example: 123-abc-456
-          readOnly: true
-          type: string
-        tags:
-          description: Array of tags attached to the suite.
-          example:
-          - env:production
-          items:
-            description: A tag attached to the suite.
-            type: string
-          type: array
-        tests:
-          items:
-            $ref: '#/components/schemas/SyntheticsSuiteTest'
-          type: array
-        type:
-          $ref: '#/components/schemas/SyntheticsSuiteType'
-      required:
-      - name
-      - type
-      - tests
-      - options
-      type: object
-    SyntheticsSuiteOptions:
-      description: Object describing the extra options for a Synthetic suite.
-      properties:
-        alerting_threshold:
-          description: Percentage of critical tests failure needed for a suite to
-            fail.
-          format: double
-          maximum: 1
-          minimum: 0
-          type: number
-      type: object
-    SyntheticsSuiteResponse:
-      description: Synthetics suite response
-      properties:
-        data:
-          $ref: '#/components/schemas/SyntheticsSuiteResponseData'
-      type: object
-    SyntheticsSuiteResponseData:
-      description: Synthetics suite response data
-      properties:
-        attributes:
-          $ref: '#/components/schemas/SyntheticsSuite'
-        id:
-          description: The public ID for the suite.
-          example: 123-abc-456
-          readOnly: true
-          type: string
-        type:
-          $ref: '#/components/schemas/SyntheticsSuiteTypes'
-      type: object
-    SyntheticsSuiteSearchResponse:
-      description: Synthetics suite search response
-      properties:
-        data:
-          $ref: '#/components/schemas/SyntheticsSuiteSearchResponseData'
-      type: object
-    SyntheticsSuiteSearchResponseData:
-      description: Synthetics suite search response data
-      properties:
-        attributes:
-          $ref: '#/components/schemas/SyntheticsSuiteSearchResponseDataAttributes'
-        id:
-          format: uuid
-          type: string
-        type:
-          $ref: '#/components/schemas/SuiteSearchResponseType'
-      type: object
-    SyntheticsSuiteSearchResponseDataAttributes:
-      description: Synthetics suite search response data attributes
-      properties:
-        suites:
-          items:
-            $ref: '#/components/schemas/SyntheticsSuite'
-          type: array
-        total:
-          format: int32
-          maximum: 2147483647
-          type: integer
-      type: object
-    SyntheticsSuiteTest:
-      description: Object containing details about a Synthetic test included in a
-        Synthetic suite.
-      properties:
-        alerting_criticality:
-          $ref: '#/components/schemas/SyntheticsSuiteTestAlertingCriticality'
-        public_id:
-          example: ''
-          type: string
-      required:
-      - public_id
-      type: object
-    SyntheticsSuiteTestAlertingCriticality:
-      description: Alerting criticality for each the test.
-      enum:
-      - ignore
-      - critical
-      example: critical
-      type: string
-      x-enum-varnames:
-      - IGNORE
-      - CRITICAL
-    SyntheticsSuiteType:
-      default: suite
-      description: Type of the Synthetic suite, `suite`.
-      enum:
-      - suite
-      example: suite
-      type: string
-      x-enum-varnames:
-      - SUITE
-    SyntheticsSuiteTypes:
-      default: suites
-      description: Type for the Synthetics suites responses, `suites`.
-      enum:
-      - suites
-      example: suites
-      type: string
-      x-enum-varnames:
-      - SUITES
     SyntheticsVariableParser:
       description: Details of the parser to use for the global variable.
       example:
@@ -71602,6 +71597,112 @@ paths:
         operator: OR
         permissions:
         - events_read
+  /api/v2/hamr:
+    get:
+      description: 'Retrieve the High Availability Managed Recovery (HAMR) organization
+        connection details for the authenticated organization.
+
+        This endpoint returns information about the HAMR connection configuration,
+        including the target organization,
+
+        datacenter, status, and whether this is the primary or secondary organization
+        in the HAMR relationship.'
+      operationId: GetHamrOrgConnection
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HamrOrgConnectionResponse'
+          description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Bad Request
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Not Found
+        '429':
+          $ref: '#/components/responses/TooManyRequestsResponse'
+      security:
+      - apiKeyAuth: []
+        appKeyAuth: []
+      summary: Get HAMR org connection
+      tags:
+      - HAMR
+      x-menu-order: 2
+      x-unstable: '**Note**: This endpoint is in public beta and it''s subject to
+        change.
+
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).'
+    post:
+      description: 'Create or update the High Availability Managed Recovery (HAMR)
+        organization connection.
+
+        This endpoint allows you to configure the HAMR connection between the authenticated
+        organization
+
+        and a target organization, including setting the connection status (ONBOARDING,
+        PASSIVE, FAILOVER, ACTIVE, RECOVERY)
+
+        and specifying whether this organization is the primary or secondary in the
+        HAMR relationship.'
+      operationId: CreateHamrOrgConnection
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HamrOrgConnectionRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HamrOrgConnectionResponse'
+          description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Bad Request
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Forbidden
+        '429':
+          $ref: '#/components/responses/TooManyRequestsResponse'
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JSONAPIErrorResponse'
+          description: Internal Server Error
+      security:
+      - apiKeyAuth: []
+        appKeyAuth: []
+      summary: Create or update HAMR org connection
+      tags:
+      - HAMR
+      x-menu-order: 1
+      x-unstable: '**Note**: This endpoint is in public beta and it''s subject to
+        change.
+
+        If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).'
   /api/v2/incidents:
     get:
       description: Get all incidents for the user's organization.
@@ -87573,12 +87674,29 @@ paths:
         required: false
         schema:
           type: string
+      - description: Attribute used to sort the list of suppression rules. Prefix
+          with `-` to sort in descending order.
+        in: query
+        name: sort
+        required: false
+        schema:
+          $ref: '#/components/schemas/SecurityMonitoringSuppressionSort'
+      - description: Size for a given page. Use `-1` to return all items.
+        in: query
+        name: page[size]
+        required: false
+        schema:
+          default: -1
+          example: 10
+          format: int64
+          type: integer
+      - $ref: '#/components/parameters/PageNumber'
       responses:
         '200':
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SecurityMonitoringSuppressionsResponse'
+                $ref: '#/components/schemas/SecurityMonitoringPaginatedSuppressionsResponse'
           description: OK
         '403':
           $ref: '#/components/responses/NotAuthorizedResponse'
@@ -90617,232 +90735,6 @@ paths:
         operator: OR
         permissions:
         - billing_edit
-  /api/v2/synthetics/suites:
-    post:
-      operationId: CreateSyntheticsSuite
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SuiteCreateEditRequest'
-        required: true
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SyntheticsSuiteResponse'
-          description: OK
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIErrorResponse'
-          description: API error response.
-        '429':
-          $ref: '#/components/responses/TooManyRequestsResponse'
-      security:
-      - apiKeyAuth: []
-        appKeyAuth: []
-      - AuthZ:
-        - synthetics_write
-      summary: 'Synthetics: Create a test suite'
-      tags:
-      - Synthetics
-      x-menu-order: 30
-      x-permission:
-        operator: OR
-        permissions:
-        - synthetics_write
-        - synthetics_create_edit_trigger
-  /api/v2/synthetics/suites/bulk-delete:
-    post:
-      operationId: DeleteSyntheticsSuites
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DeletedSuitesRequestDeleteRequest'
-        required: true
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DeletedSuitesResponse'
-          description: OK
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIErrorResponse'
-          description: API error response.
-        '429':
-          $ref: '#/components/responses/TooManyRequestsResponse'
-      security:
-      - apiKeyAuth: []
-        appKeyAuth: []
-      - AuthZ:
-        - synthetics_write
-      summary: 'Synthetics: Bulk delete suites'
-      tags:
-      - Synthetics
-      x-menu-order: 40
-      x-permission:
-        operator: OR
-        permissions:
-        - synthetics_write
-  /api/v2/synthetics/suites/search:
-    get:
-      description: Search for Synthetics suites.
-      operationId: SearchSuites
-      parameters:
-      - description: The search query.
-        in: query
-        name: query
-        required: false
-        schema:
-          type: string
-      - description: The sort order for the results (e.g., `name,asc` or `name,desc`).
-        in: query
-        name: sort
-        required: false
-        schema:
-          default: name,asc
-          type: string
-      - description: If true, return only facets instead of full test details.
-        in: query
-        name: facets_only
-        required: false
-        schema:
-          default: false
-          type: boolean
-      - description: The offset from which to start returning results.
-        in: query
-        name: start
-        required: false
-        schema:
-          default: 0
-          format: int64
-          type: integer
-      - description: The maximum number of results to return.
-        in: query
-        name: count
-        required: false
-        schema:
-          default: 50
-          format: int64
-          type: integer
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SyntheticsSuiteSearchResponse'
-          description: OK
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIErrorResponse'
-          description: API error response.
-        '429':
-          $ref: '#/components/responses/TooManyRequestsResponse'
-      security:
-      - apiKeyAuth: []
-        appKeyAuth: []
-      - AuthZ:
-        - synthetics_read
-      summary: Search Synthetics suites
-      tags:
-      - Synthetics
-      x-menu-order: 20
-      x-permission:
-        operator: OR
-        permissions:
-        - synthetics_read
-  /api/v2/synthetics/suites/{public_id}:
-    get:
-      operationId: GetSyntheticsSuite
-      parameters:
-      - description: The public ID of the suite to get details from.
-        in: path
-        name: public_id
-        required: true
-        schema:
-          type: string
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SyntheticsSuiteResponse'
-          description: OK
-        '404':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIErrorResponse'
-          description: API error response.
-        '429':
-          $ref: '#/components/responses/TooManyRequestsResponse'
-      security:
-      - apiKeyAuth: []
-        appKeyAuth: []
-      - AuthZ:
-        - synthetics_read
-      summary: 'Synthetics: Get a suite'
-      tags:
-      - Synthetics
-      x-menu-order: 25
-      x-permission:
-        operator: OR
-        permissions:
-        - synthetics_read
-    put:
-      operationId: EditSyntheticsSuite
-      parameters:
-      - description: The public ID of the suite to edit.
-        in: path
-        name: public_id
-        required: true
-        schema:
-          type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SuiteCreateEditRequest'
-        description: New suite details to be saved.
-        required: true
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SyntheticsSuiteResponse'
-          description: OK
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIErrorResponse'
-          description: API error response.
-        '429':
-          $ref: '#/components/responses/TooManyRequestsResponse'
-      security:
-      - apiKeyAuth: []
-        appKeyAuth: []
-      - AuthZ:
-        - synthetics_write
-      summary: 'Synthetics: Edit a test suite'
-      tags:
-      - Synthetics
-      x-menu-order: 35
-      x-permission:
-        operator: OR
-        permissions:
-        - synthetics_write
   /api/v2/synthetics/variables/{variable_id}/jsonpatch:
     patch:
       description: 'Patch a global variable using JSON Patch (RFC 6902).
@@ -90893,7 +90785,7 @@ paths:
       tags:
       - Synthetics
       x-codegen-request-body-name: body
-      x-menu-order: 45
+      x-menu-order: 20
       x-permission:
         operator: OR
         permissions:
@@ -94818,6 +94710,14 @@ tags:
   externalDocs:
     url: https://docs.datadoghq.com/integrations/google_cloud_platform
   name: GCP Integration
+- description: 'Configure High Availability Managed Recovery (HAMR) connections between
+    Datadog organizations.
+
+    HAMR provides disaster recovery capabilities by maintaining synchronized data
+    between primary
+
+    and secondary organizations across different datacenters.'
+  name: HAMR
 - description: 'The IP allowlist API is used to manage the IP addresses that
 
     can access the Datadog API and web UI. It does not block
